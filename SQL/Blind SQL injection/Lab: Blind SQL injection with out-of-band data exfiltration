@@ -1,0 +1,10 @@
+Lab: Blind SQL injection with out-of-band data exfiltration
+
+vulnerable parameter = Tranking ID 
+
+Goal : 
+- Exploit the SQLi to output the password of administrator
+- Log in as administrator
+
+Analysis :
+

